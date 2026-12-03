@@ -2,9 +2,7 @@
 include(FetchContent)
 FetchContent_Declare(
     libretrodeps
-    GIT_REPOSITORY https://github.com/libretro/libretro-deps.git
-    GIT_TAG abf5246
-    GIT_SHALLOW 1
+    URL https://github.com/libretro/libretro-deps/archive/e639e0c26fdbbacd7a9ab70a831c4def406a4e3e.zip
+    DOWNLOAD_EXTRACT_TIMESTAMP TRUE
 )
 FetchContent_MakeAvailable(libretrodeps)
-#include_directories(${libretrocommon_SOURCE_DIR})

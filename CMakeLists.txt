@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.11)
+cmake_minimum_required(VERSION 3.16)
 project(pntr_app_starter
     DESCRIPTION "pntr_app_starter"
     HOMEPAGE_URL "https://github.com/robloach/pntr_app_starter"
