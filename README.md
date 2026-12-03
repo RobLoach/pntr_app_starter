@@ -31,13 +31,15 @@ cmake --build build
 
 ### Web
 
-Use the [Emscripten SDK](https://emscripten.org/docs/tools_reference/emsdk.html) to build for the web with raylib.
+Use the [Emscripten SDK](https://emscripten.org/docs/tools_reference/emsdk.html) to build for the web.
 
 ```
-emcmake cmake -B build -DPLATFORM=Web -DCMAKE_BUILD_TYPE=Release -DCMAKE_EXE_LINKER_FLAGS="-s USE_GLFW=3" -DCMAKE_EXECUTABLE_SUFFIX=".html"
-emmake make -C build
-emrun build/index.html
+emcmake cmake -B build-web -DCMAKE_BUILD_TYPE=Release
+cmake --build build-web
+emrun build-web/index.html
 ```
+
+To build the web version with raylib instead, add `-DWEB=false`.
 
 ### libretro
 

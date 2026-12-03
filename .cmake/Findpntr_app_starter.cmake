@@ -14,12 +14,13 @@ if (EXISTS ${PROJECT_SOURCE_DIR}/resources)
     set(examples_resources)
     list(APPEND examples_resources ${resources})
     file(COPY ${examples_resources} DESTINATION "resources/")
-    set(EMSCRIPTEN_RESOURCES "--preload-file ${PROJECT_SOURCE_DIR}/resources@/resources")
+    set(EMSCRIPTEN_RESOURCES --preload-file ${PROJECT_SOURCE_DIR}/resources@/resources)
 else()
-    set(EMSCRIPTEN_RESOURCES "")
+    set(EMSCRIPTEN_RESOURCES)
 endif()
 
-if (RAYLIB)
+# Emscripten builds a single index.html: the Web target, or raylib when WEB is off.
+if (RAYLIB AND (NOT EMSCRIPTEN OR NOT WEB))
     find_package(raylib QUIET)
     set(project_name_raylib ${PROJECT_NAME}_raylib)
 
@@ -36,10 +37,12 @@ if (RAYLIB)
     if (EMSCRIPTEN)
         set_target_properties(${project_name_raylib} PROPERTIES OUTPUT_NAME "index")
         set_target_properties(${project_name_raylib} PROPERTIES SUFFIX ".html")
-        set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -s ASSERTIONS=1 -s WASM=1 -s ASYNCIFY --preload-file ${PROJECT_SOURCE_DIR}/resources@/resources --shell-file ${CMAKE_CURRENT_LIST_DIR}/shell.html")
-
-        target_compile_definitions(${project_name_raylib} PUBLIC
-            PLATFORM=Web
+        target_link_options(${project_name_raylib} PUBLIC
+            -sASSERTIONS=1
+            -sWASM=1
+            -sASYNCIFY
+            ${EMSCRIPTEN_RESOURCES}
+            --shell-file ${CMAKE_CURRENT_LIST_DIR}/shell.html
         )
     else()
         set_property(TARGET ${project_name_raylib} PROPERTY C_STANDARD 11)
@@ -208,5 +211,9 @@ if (WEB AND EMSCRIPTEN)
         set(CMAKE_BUILD_TYPE "Release")
     endif()
 
-    set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -O3 -s WASM=1 ${EMSCRIPTEN_RESOURCES} --shell-file ${CMAKE_CURRENT_LIST_DIR}/shell.html")
+    target_link_options(${project_name_web} PUBLIC
+        -sWASM=1
+        ${EMSCRIPTEN_RESOURCES}
+        --shell-file ${CMAKE_CURRENT_LIST_DIR}/shell.html
+    )
 endif()
