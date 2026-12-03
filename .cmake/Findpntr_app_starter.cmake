@@ -128,26 +128,64 @@ if (LIBRETRO AND NOT EMSCRIPTEN)
     find_package(libretrodeps REQUIRED)
     set(project_name_libretro ${PROJECT_NAME}_libretro)
 
-    add_custom_target(${project_name_libretro} ALL
-        WORKING_DIRECTORY ${CMAKE_CURRENT_LIST_DIR}
+    add_library(${project_name_libretro} SHARED
+        ${SOURCES}
+        ${libretrocommon_SOURCE_DIR}/audio/audio_mix.c
+        ${libretrocommon_SOURCE_DIR}/audio/audio_mixer.c
+        ${libretrocommon_SOURCE_DIR}/audio/conversion/float_to_s16.c
+        ${libretrocommon_SOURCE_DIR}/audio/conversion/float_to_s16_neon.c
+        ${libretrocommon_SOURCE_DIR}/audio/conversion/mono_to_stereo_float.c
+        ${libretrocommon_SOURCE_DIR}/audio/conversion/s16_to_float.c
+        ${libretrocommon_SOURCE_DIR}/audio/conversion/s16_to_float_neon.c
+        ${libretrocommon_SOURCE_DIR}/audio/conversion/stereo_to_mono_float.c
+        ${libretrocommon_SOURCE_DIR}/audio/resampler/audio_resampler.c
+        ${libretrocommon_SOURCE_DIR}/audio/resampler/audio_resampler_int16.c
+        ${libretrocommon_SOURCE_DIR}/audio/resampler/drivers/nearest_resampler.c
+        ${libretrocommon_SOURCE_DIR}/audio/resampler/drivers/nearest_resampler_int16.c
+        ${libretrocommon_SOURCE_DIR}/audio/resampler/drivers/sinc_resampler.c
+        ${libretrocommon_SOURCE_DIR}/audio/resampler/drivers/sinc_resampler_int16.c
+        ${libretrocommon_SOURCE_DIR}/compat/compat_posix_string.c
+        ${libretrocommon_SOURCE_DIR}/compat/compat_snprintf.c
+        ${libretrocommon_SOURCE_DIR}/compat/compat_strcasestr.c
+        ${libretrocommon_SOURCE_DIR}/compat/compat_strl.c
+        ${libretrocommon_SOURCE_DIR}/compat/fopen_utf8.c
+        ${libretrocommon_SOURCE_DIR}/encodings/encoding_utf.c
+        ${libretrocommon_SOURCE_DIR}/features/features_cpu.c
+        ${libretrocommon_SOURCE_DIR}/file/config_file.c
+        ${libretrocommon_SOURCE_DIR}/file/config_file_userdata.c
+        ${libretrocommon_SOURCE_DIR}/file/file_path.c
+        ${libretrocommon_SOURCE_DIR}/file/file_path_io.c
+        ${libretrocommon_SOURCE_DIR}/formats/audio_transfer.c
+        ${libretrocommon_SOURCE_DIR}/formats/wav/rwav.c
+        ${libretrocommon_SOURCE_DIR}/lists/string_list.c
+        ${libretrocommon_SOURCE_DIR}/memmap/memalign.c
+        ${libretrocommon_SOURCE_DIR}/streams/file_stream.c
+        ${libretrocommon_SOURCE_DIR}/streams/file_stream_transforms.c
+        ${libretrocommon_SOURCE_DIR}/streams/memory_stream.c
+        ${libretrocommon_SOURCE_DIR}/string/rstrtod.c
+        ${libretrocommon_SOURCE_DIR}/string/stdstring.c
+        ${libretrocommon_SOURCE_DIR}/time/rtime.c
+        ${libretrocommon_SOURCE_DIR}/vfs/vfs_implementation.c
     )
-
-    add_custom_command(
-        TARGET ${project_name_libretro}
-        POST_BUILD
-        COMMAND
-            LIBRETRO_COMMON_DIR=${libretrocommon_SOURCE_DIR}
-            LIBRETRO_DEPS_DIR=${libretrodeps_SOURCE_DIR}
-            PNTR_DIR=${pntr_SOURCE_DIR}
-            PNTR_APP_DIR=${pntr_app_SOURCE_DIR}
-            TARGET_NAME=${CMAKE_CURRENT_BINARY_DIR}/${PROJECT_NAME}
-            CORE_DIR=${PROJECT_SOURCE_DIR}
-            SOURCES=${SOURCES}
-            make
-        VERBATIM
-        WORKING_DIRECTORY ${CMAKE_CURRENT_LIST_DIR}
-        COMMAND_EXPAND_LISTS
+    target_include_directories(${project_name_libretro} PUBLIC
+        ${libretrocommon_SOURCE_DIR}/include
+        ${libretrodeps_SOURCE_DIR}
     )
+    target_compile_definitions(${project_name_libretro} PUBLIC
+        PNTR_APP_LIBRETRO
+        __LIBRETRO__
+        PATH_MAX=1024
+        HAVE_RWAV=1
+        HAVE_STB_VORBIS
+    )
+    target_link_libraries(${project_name_libretro} PUBLIC
+        ${LIBRARIES}
+    )
+    set_target_properties(${project_name_libretro} PROPERTIES
+        PREFIX ""
+        POSITION_INDEPENDENT_CODE ON
+    )
+    set_property(TARGET ${project_name_libretro} PROPERTY C_STANDARD 11)
 endif()
 
 # Emscripten
