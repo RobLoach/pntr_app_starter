@@ -11,15 +11,16 @@ list(TRANSFORM SOURCES PREPEND ${PROJECT_SOURCE_DIR}/)
 # Use the project name as the application title
 add_compile_definitions(APP_NAME="${PROJECT_NAME}")
 
-# Resources
+# Resources: copied next to the executables on every build, so edits show up without reconfiguring
 if (EXISTS ${PROJECT_SOURCE_DIR}/resources)
-    file(GLOB resources ${PROJECT_SOURCE_DIR}/resources/*)
-    set(examples_resources)
-    list(APPEND examples_resources ${resources})
-    file(COPY ${examples_resources} DESTINATION "resources/")
+    file(GLOB_RECURSE RESOURCES CONFIGURE_DEPENDS ${PROJECT_SOURCE_DIR}/resources/*)
+    add_custom_target(${PROJECT_NAME}_resources ALL
+        COMMAND ${CMAKE_COMMAND} -E copy_directory ${PROJECT_SOURCE_DIR}/resources ${CMAKE_CURRENT_BINARY_DIR}/resources
+    )
     set(EMSCRIPTEN_RESOURCES --preload-file ${PROJECT_SOURCE_DIR}/resources@/resources)
 else()
     set(EMSCRIPTEN_RESOURCES)
+    set(RESOURCES)
 endif()
 
 # Emscripten builds a single index.html: the Web target, or raylib when WEB is off.
@@ -40,6 +41,7 @@ if (RAYLIB AND (NOT EMSCRIPTEN OR NOT WEB))
     if (EMSCRIPTEN)
         set_target_properties(${project_name_raylib} PROPERTIES OUTPUT_NAME "index")
         set_target_properties(${project_name_raylib} PROPERTIES SUFFIX ".html")
+        set_property(TARGET ${project_name_raylib} APPEND PROPERTY LINK_DEPENDS ${RESOURCES})
         target_link_options(${project_name_raylib} PUBLIC
             -sASSERTIONS=1
             -sWASM=1
@@ -210,6 +212,7 @@ if (WEB AND EMSCRIPTEN)
     )
     set_target_properties(${project_name_web} PROPERTIES SUFFIX ".html")
     set_target_properties(${project_name_web} PROPERTIES OUTPUT_NAME "index")
+    set_property(TARGET ${project_name_web} APPEND PROPERTY LINK_DEPENDS ${RESOURCES})
     set_property(TARGET ${project_name_web} PROPERTY C_STANDARD 11)
     if (NOT CMAKE_BUILD_TYPE)
         set(CMAKE_BUILD_TYPE "Release")
