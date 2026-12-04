@@ -3,6 +3,7 @@
 The files in this directory facilitate building pntr_app applications across a number of targets.
 
 - raylib
+- RGFW
 - libretro
 - SDL
 - CLI

@@ -25,7 +25,7 @@ A package.json is included (even though it's not a node project) to quickly docu
 ### Native
 
 ```
-cmake -B build -DSDL=true -DRAYLIB=true -DLIBRETRO=true -DCLI=true -DCMAKE_BUILD_TYPE=Release
+cmake -B build -DSDL=true -DRAYLIB=true -DRGFW=true -DLIBRETRO=true -DCLI=true -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ```
 

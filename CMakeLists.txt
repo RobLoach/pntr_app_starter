@@ -9,6 +9,7 @@ project(pntr_app_starter
 # Targets
 option(SDL "Build SDL" TRUE)
 option(RAYLIB "Build raylib" TRUE)
+option(RGFW "Build RGFW" TRUE)
 option(LIBRETRO "Build libretro" TRUE)
 option(CLI "Build CLI" TRUE)
 option(WEB "Build Web" TRUE)

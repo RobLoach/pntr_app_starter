@@ -4,10 +4,11 @@
   "private": "true",
   "type": "module",
   "scripts": {
-    "build:raylib": "cmake -B build -DSDL=false -DRAYLIB=true -DLIBRETRO=false -DCLI=false && cmake --build build",
-    "build:sdl": "cmake -B build -DSDL=true -DRAYLIB=false -DLIBRETRO=false -DCLI=false && cmake --build build",
-    "build:libretro": "cmake -B build -DSDL=false -DRAYLIB=false -DLIBRETRO=true -DCLI=false && cmake --build build",
-    "build:cli": "cmake -B build -DSDL=false -DRAYLIB=false -DLIBRETRO=false -DCLI=true && cmake --build build",
+    "build:raylib": "cmake -B build -DSDL=false -DRAYLIB=true -DLIBRETRO=false -DRGFW=false -DCLI=false && cmake --build build",
+    "build:sdl": "cmake -B build -DSDL=true -DRAYLIB=false -DLIBRETRO=false -DRGFW=false -DCLI=false && cmake --build build",
+    "build:rgfw": "cmake -B build -DSDL=false -DRAYLIB=false -DRGFW=true -DLIBRETRO=false -DCLI=false && cmake --build build",
+    "build:libretro": "cmake -B build -DSDL=false -DRAYLIB=false -DLIBRETRO=true -DRGFW=false -DCLI=false && cmake --build build",
+    "build:cli": "cmake -B build -DSDL=false -DRAYLIB=false -DLIBRETRO=false -DRGFW=false -DCLI=true && cmake --build build",
     "build:web": "emcmake cmake -B build-web -DCMAKE_BUILD_TYPE=Release && cmake --build build-web",
     "start": "emrun build-web/index.html"
   }

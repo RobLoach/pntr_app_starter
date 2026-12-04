@@ -64,6 +64,32 @@ if (RAYLIB AND (NOT EMSCRIPTEN OR NOT WEB))
     )
 endif()
 
+if (RGFW AND NOT EMSCRIPTEN)
+    find_package(rgfw REQUIRED)
+    set(project_name_rgfw ${PROJECT_NAME}_rgfw)
+
+    add_executable(${project_name_rgfw}
+        ${SOURCES}
+    )
+    target_compile_definitions(${project_name_rgfw} PUBLIC
+        PNTR_APP_RGFW
+    )
+    target_include_directories(${project_name_rgfw} PUBLIC
+        ${rgfw_SOURCE_DIR}
+    )
+    target_link_libraries(${project_name_rgfw} PUBLIC
+        ${LIBRARIES}
+    )
+    if (APPLE)
+        target_link_libraries(${project_name_rgfw} PUBLIC "-framework CoreVideo" "-framework Cocoa" "-framework IOKit")
+    elseif (WIN32)
+        target_link_libraries(${project_name_rgfw} PUBLIC gdi32)
+    else()
+        target_link_libraries(${project_name_rgfw} PUBLIC X11 Xrandr ${CMAKE_DL_LIBS} m)
+    endif()
+    set_property(TARGET ${project_name_rgfw} PROPERTY C_STANDARD 11)
+endif()
+
 # The CLI uses termbox2, which needs POSIX terminal headers that Windows lacks.
 if (CLI AND NOT EMSCRIPTEN AND NOT WIN32)
     set(project_name_cli ${PROJECT_NAME}_cli)
