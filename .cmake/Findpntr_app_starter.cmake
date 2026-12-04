@@ -8,6 +8,9 @@ list(APPEND LIBRARIES
 
 list(TRANSFORM SOURCES PREPEND ${PROJECT_SOURCE_DIR}/)
 
+# Use the project name as the application title
+add_compile_definitions(APP_NAME="${PROJECT_NAME}")
+
 # Resources
 if (EXISTS ${PROJECT_SOURCE_DIR}/resources)
     file(GLOB resources ${PROJECT_SOURCE_DIR}/resources/*)

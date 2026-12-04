@@ -4,7 +4,7 @@ A boilerplate starter project for applications using [pntr](https://github.com/R
 
 ## Getting Started
 
-1. Open up [CMakeLists.txt](CMakeLists.txt) and rename the project name from "pntr_app_starter" to your own application name.
+1. Open up [CMakeLists.txt](CMakeLists.txt) and rename the project name from "pntr_app_starter" to your own application name. It is used for the build targets and the window title.
 
     ``` cmake
     project(MyGame
@@ -60,7 +60,7 @@ make -C .cmake
 
 Unless stated otherwise, all works are:
 
-- Copyright (c) 2023 [Rob Loach](https://robloach.net)
+- Copyright (c) 2023-2026 [Rob Loach](https://robloach.net)
 
 ... and licensed under:
 

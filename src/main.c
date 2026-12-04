@@ -2,6 +2,10 @@
 #define PNTR_ENABLE_DEFAULT_FONT
 #include "pntr_app.h"
 
+#ifndef APP_NAME
+#define APP_NAME "pntr_app_starter"
+#endif
+
 typedef struct AppData {
     pntr_font* font;
     pntr_image* logo;
@@ -49,7 +53,7 @@ pntr_app Main(int argc, char* argv[]) {
     return (pntr_app) {
         .width = 400,
         .height = 225,
-        .title = "pntr_app_starter",
+        .title = APP_NAME,
         .init = Init,
         .update = Update,
         .close = Close,
