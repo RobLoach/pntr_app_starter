@@ -1,0 +1,52 @@
+name: Build
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+  workflow_dispatch:
+
+jobs:
+  desktop:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ ubuntu-latest, macos-latest, windows-latest ]
+    runs-on: ${{ matrix.os }}
+
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: Install dependencies
+      if: runner.os == 'Linux'
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxi-dev libgl1-mesa-dev libasound2-dev
+
+    - name: Configure
+      run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+    - name: Build
+      run: cmake --build build --config Release
+
+  web:
+    strategy:
+      fail-fast: false
+      matrix:
+        web: [ "true", "false" ]
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v7
+
+    - uses: mymindstorm/setup-emsdk@v16
+
+    - name: Configure
+      run: emcmake cmake -B build-web -DCMAKE_BUILD_TYPE=Release -DWEB=${{ matrix.web }}
+
+    - name: Build
+      run: cmake --build build-web
+
+    - name: Check output
+      run: ls build-web/index.html build-web/index.js build-web/index.wasm build-web/index.data
