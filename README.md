@@ -41,6 +41,8 @@ emrun build-web/index.html
 
 Or use `npm run build:web` and `npm start`. To build the web version with raylib instead, add `-DWEB=false`.
 
+Each push to `master` publishes the web build to the `gh-pages` branch. To host it, enable GitHub Pages from that branch in the repository settings.
+
 ### libretro
 
 While the cmake definition for libretro is there, you may want to use the `make` directly.

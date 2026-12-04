@@ -31,6 +31,8 @@ jobs:
       run: cmake --build build --config Release
 
   web:
+    permissions:
+      contents: write
     strategy:
       fail-fast: false
       matrix:
@@ -50,3 +52,16 @@ jobs:
 
     - name: Check output
       run: ls build-web/index.html build-web/index.js build-web/index.wasm build-web/index.data
+
+    - name: Collect
+      run: |
+        mkdir -p public
+        cp build-web/index.{html,js,wasm,data} public/
+
+    # Publishes to the gh-pages branch. Enable GitHub Pages from that branch in the repository settings to see it live.
+    - name: Deploy
+      if: matrix.web == 'true' && github.event_name == 'push' && github.ref == 'refs/heads/master'
+      uses: peaceiris/actions-gh-pages@v4
+      with:
+        github_token: ${{ secrets.GITHUB_TOKEN }}
+        publish_dir: ./public
