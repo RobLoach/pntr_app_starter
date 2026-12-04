@@ -62,7 +62,8 @@ if (RAYLIB AND (NOT EMSCRIPTEN OR NOT WEB))
     )
 endif()
 
-if (CLI AND NOT EMSCRIPTEN)
+# The CLI uses termbox2, which needs POSIX terminal headers that Windows lacks.
+if (CLI AND NOT EMSCRIPTEN AND NOT WIN32)
     set(project_name_cli ${PROJECT_NAME}_cli)
 
     add_executable(${project_name_cli}
