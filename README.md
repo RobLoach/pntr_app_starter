@@ -39,7 +39,7 @@ cmake --build build-web
 emrun build-web/index.html
 ```
 
-To build the web version with raylib instead, add `-DWEB=false`.
+Or use `npm run build:web` and `npm start`. To build the web version with raylib instead, add `-DWEB=false`.
 
 ### libretro
 
